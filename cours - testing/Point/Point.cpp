@@ -14,8 +14,8 @@ void Point::Saisie(){
 	cin>> x >> y >>  this->Nom; //pas necessaire de mentionner this : x == this->x //appeler par l'objet
     Point::Nbpt++;
 }
-	*/
-/*
+	
+
 void Point::Affiche(){
 	cout <<this->Nom << "(" << this->x << " , "<< this->y << ")" << endl;
  //   cout << "nombre des points = " << Point::Nbpt<<endl; //appeler par le classe
@@ -23,6 +23,32 @@ void Point::Affiche(){
 */
 void Point::AffichNbpt(){
     cout << "(meth. cls) nombre des points = " << Point::Nbpt<<endl; //appeler par le classe
+}
+/*
+Point Point::symetrique(){
+	Point res;
+	res.x = - this->x;
+	res.y = -y;
+	strcpy(res.Nom, Nom);
+	return res;
+}
+	*/
+
+/*Point& Point::symetrique(){
+	static	Point res; // on le met static car on peut pas prendre le reference d'un variable locale, il va etre supprimer automatiquement.
+	res.x = - this->x;
+	res.y = -y;
+	strcpy(res.Nom, Nom);
+	return res;
+}
+	*/	
+Point* Point::symetrique(){
+	Point* res;
+	res = new Point;
+	res->x = - this->x;
+	res->y = -y;
+	strcpy(res->Nom, Nom);
+	return res;
 }
 
 
@@ -39,8 +65,13 @@ Point::Point(){
 Point::Point(float x_, float y_,const char *Nom_){ //c'est mieux de changer ici nom des parametres et de ne fait pas thix.x = x; car en c++ ils sont identiques
 	x = x_;
 	y= y_;
-	Nom = new char[strlen(Nom_) + 1];
+	Nom = new char[strlen(Nom_) + 1]; //si Nom_ = AAA donc on ajoute 1 car la zone memoire va avoir : A A A \0 
 
 	strcpy(Nom, Nom_);
 	cout << "constructeur avec parametres";
+}
+
+Point::~Point(){
+	delete [] Nom;
+	cout << "destructed successefully"<<endl;;
 }
