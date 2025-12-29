@@ -1,4 +1,4 @@
-//fichier de l'imprementation : se fct dans l'execution
+//fichier de l'implementation : se fct dans l'execution
 //on ajoute ici le
 
 #include "Point.h" //ce qui definie par nous comme les classe sont entre "" pas <>
@@ -80,12 +80,22 @@ Point& Point::operator+(const Point& P){
 
 Point& Point::operator* (const float& h){
 	static Point res;
-
-
-
-
+	res.x = x*h;
+	res.y = y*h;
+	cout << " Surcharge * methode "<<endl;
 	return res;
 }
+Point& operator* (const float& h,const Point& A){ //////////// ATTENTIONØ seul les methodes qui ont le droit d'acces dans l'encapsulation 
+																					////////// PAS les fonctions. il faut faire une exceptions (LES FONCTIONS AMIS)
+																					///////// fonction ami : prototype d'une fct utiliser lors des problemes de Cummutativity 
+																					////////                          pour donner la permission et casser l'encapsulation
+	static Point res;
+	res.x = h*A.x;
+	res.y = h*A.y;
+	cout << " Surcharge * methode ameliorer fct ami!  "<<endl;
+	return res;
+}
+
 Point::~Point(){
 	delete [] Nom;
 	cout << "destructed successefully"<<endl;;

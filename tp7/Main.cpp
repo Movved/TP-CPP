@@ -50,11 +50,16 @@ int main(){
     C=D; //ne vas pas ajouter de message de constructuer car il n y a pas d'une creation TOUS SIMPLEMENT C'EST UNE AFFECTATION
     //DONC ON DIt qu'il ya de FACONS DE CLONAGE, en creation (qui appelle le constructeur de recopier) ou apres creation
     C.Affiche();
+    A.Affiche();
 
     //(C+D).Affiche();
 
-    Point E = C+D;
-    E.Affiche();
+    Point E = A*2; // equivalent a A.operator=(2);
+    //Point E = 2*A; // ERROR :  ERROR :  ERROR : 
+    //apres la fonction ami
+    Point F = 10*E; 
+    
+    F.Affiche();
 delete B;
 return 0;	
 }
@@ -79,4 +84,9 @@ son role est pendant la creation de l'objet : (le constructeur ne creer pas l'ob
 = CONSTRUCTEUR  Par defaut : n'a pas de parametre et n'a pas de type de retour
 
 creation de l'objet = appel de constructeur
+
+1 - Les templates en C++ (de fonction et/ou de class)
+2- Les exceptions en c++
+3- Introduction a la class String
+4- Introduction a Qt
 */
