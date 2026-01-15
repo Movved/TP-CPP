@@ -96,6 +96,18 @@ Point& operator* (const float& h,const Point& A){ //////////// ATTENTIONØ seul 
 	return res;
 }
 
+istream& operator>> (istream& istr,Point& p){
+	cout <<"---------Entrer x, y et le nom du point---------"<<endl;
+	istr >> p.x >> p.y >>p.Nom;
+	cout <<"---------Surharge >>---------"<<endl;
+	return istr;
+}
+ostream& operator<< (ostream& ostr,Point& p){
+	cout <<"---------Entrer x, y et le nom du point---------"<<endl;
+	ostr <<"\nhahya le point : "<< p.x <<" "<< p.y <<" "<<p.Nom<<endl; //3LACH LPROF DAR ostr>>
+	cout <<"---------Surharge <<"<<endl;
+	return ostr;
+}
 Point::~Point(){
 	delete [] Nom;
 	cout << "destructed successefully"<<endl;;

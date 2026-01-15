@@ -60,6 +60,11 @@ int main(){
     Point F = 10*E; 
     
     F.Affiche();
+    cin >> A; 
+    cout << A;
+    //solution est une fonction ami car on ne commnce pas par l'objet 
+    // iostream est une classe  (contient cin, cout etc) cin est un objet iostream
+    // <<, >> sont dans std : zone memoire 
 delete B;
 return 0;	
 }

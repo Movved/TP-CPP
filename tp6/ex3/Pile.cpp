@@ -34,7 +34,7 @@ int Pile::donnetaille() const{
     return taille;
 }
 bool Pile::pleine() const{
-    return taille==dim ? true : false;
+    return taille==dim;
 }
 bool Pile::vide() const{
     return taille == 0 ? true : false;

@@ -28,6 +28,8 @@ class  Point{
 		Point& operator+ (const Point&);
 		Point& operator* (const float&); //qui fait l'appel appler l'objet implicite voir cahier // D*3 works but 3*D doesnt work since 3 is a primitive type and not an object
 		friend Point& operator* (const float&,const Point&);
+		friend istream& operator>> ( istream&,Point&); //retourne un flux iostream
+		friend ostream& operator<< (ostream&,Point&);
 				~Point();
 	
 	private:
